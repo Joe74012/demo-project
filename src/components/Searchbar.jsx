@@ -7,7 +7,7 @@ function Searchbar({ setZoekterm }) {
             <SearchIcon />
             <input
                 type="text"
-                placeholder="Zoek...wwwww"
+                placeholder="Zoek..."
                 onChange={(e) => setZoekterm(e.target.value)}
             />
         </div>
