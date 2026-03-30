@@ -1,0 +1,35 @@
+body {
+    background-color: #100f17;
+    color: white;
+    font-family: Verdana;
+}
+
+.w {
+    display: flex;
+    flex-direction: row;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 65px;
+    background-color: #100f17;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding: 0 16px;
+    z-index: 1000;
+    border-bottom: 2px solid #6b6b8d;
+}
+
+main {
+    margin-top: 65px; /* zodat content onder de header begint */
+    margin-left: 0;
+}
+
+main {
+    margin-left: 70px; /* zelfde breedte als de sidebar */
+}

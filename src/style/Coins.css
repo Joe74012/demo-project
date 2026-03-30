@@ -1,0 +1,78 @@
+.coin-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 65px;
+}
+
+.box {
+    display: flex;
+    background-color: #1a1a2e;
+    flex-direction: column;
+    gap: 10px;
+    width: 230px;
+    border: 2px solid #6b6b8d;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.circle {
+    background-color: #1a1a2e;
+    height: 50px;
+    width: 50px;
+    color: #ffffff;
+    border: 2px solid #6b6b8d;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 10px; /* pas dit aan naar wens */
+}
+
+.circle svg {
+    width: 30px;
+    height: 30px;
+}
+
+.heart {
+    background-color: #1a1a2e;
+    height: 35px;
+    width: 35px;
+    color: #ffffff;
+    border: 2px solid #6b6b8d;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.heart svg {
+    width: 20px;
+    height: 20px;
+}
+
+.b {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.e {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+}
+
+.zoekbalk input {
+    background: none;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 14px;
+    width: 100%;
+}
+
+.zoekbalk input::placeholder {
+    color: #6b6b8d;
+}

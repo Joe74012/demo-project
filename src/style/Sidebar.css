@@ -1,0 +1,30 @@
+.Sidebar {
+    display: flex;
+    flex-direction: row;  /* naast elkaar */
+    gap: 10px;
+    padding: 10px;
+    background-color: #100f17;
+}
+.div1 {
+     height: 45px;
+     width: 45px;
+     color: #ffffff;
+    background-color: #1e1d2b;
+    border: 2px solid #6b6b8d;
+    border-radius: 8px;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+ }
+
+.div2 {
+    height: 45px;
+    width: 45px;
+    color: #ffffff;
+    background-color: #1e1d2b;
+    border: 2px solid #6b6b8d;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
