@@ -1,20 +1,13 @@
-// Sidebar.jsx
 import "../style/Sidebar.css";
-import SpaceDashboardIcon from '@mui/icons-material/SpaceDashboard';
-import FavoriteIcon from '@mui/icons-material/Favorite';
-import { Link } from "react-router";  // geen Routes/Route meer nodig
+import HomeFilledIcon from '@mui/icons-material/HomeFilled';
+import { Link } from "react-router";
 
 function Sidebar() {
     return (
         <div className="Sidebar">
             <Link to="/">
-                <div className="div1">
-                    <SpaceDashboardIcon />
-                </div>
-            </Link>
-            <Link to="/Favorites">
-                <div className="div2">
-                    <FavoriteIcon />
+                <div className="Home">
+                    <HomeFilledIcon />
                 </div>
             </Link>
         </div>

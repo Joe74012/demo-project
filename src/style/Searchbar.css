@@ -4,7 +4,6 @@
     left: 80px;
     z-index: 999;
     display: flex;
-    align-items: center;
     background-color: #1e1d2b;
     border: 2px solid #6b6b8d;
     border-radius: 8px;
@@ -13,50 +12,6 @@
     width: 50%;
 }
 
-.Sidebar {
-    background-color: #100f17;
-    position: fixed;
-    padding: 15px;
-    align-items: center;
-    width: 40px;
-    top: 0;
-    left: 0;
-    height: 100vh;
-    z-index: 1000;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-.div1 {
-    height: 45px;
-    width: 45px;
-    color: #ffffff;
-    background-color: #1e1d2b;
-    border: 2px solid #6b6b8d;
-    border-radius: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.div2 {
-    height: 45px;
-    width: 45px;
-    color: #ffffff;
-    background-color: #1e1d2b;
-    border: 2px solid #6b6b8d;
-    border-radius: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.header {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 16px;
-}
 
 .zoekbalk input {
     background: transparent;
@@ -65,8 +20,4 @@
     color: white;
     font-size: 14px;
     width: 100%;
-}
-
-.zoekbalk input::placeholder {
-    color: white;
 }
