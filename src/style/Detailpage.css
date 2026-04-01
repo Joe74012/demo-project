@@ -1,0 +1,19 @@
+.procentBox {
+    display: flex;
+    background-color: #1a1a2e;
+    gap: 5px;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #6b6b8d;
+    border-radius: 8px;
+    width: 70px;
+    padding: 15px;
+}
+
+.green {
+    color: #37ff00;
+}
+
+.red {
+    color: #ff0000;
+}

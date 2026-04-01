@@ -2,9 +2,7 @@ import '../style/App.css';
 import { Routes, Route } from "react-router";
 import { useState } from "react";
 import Coins from './Coins.jsx';
-import Favorites from './Favorites.jsx';
-import "../style/Sidebar.css";
-import "../style/Searchbar.css";
+import Detailpage from './Detailpage.jsx';
 import Sidebar from '../components/Sidebar.jsx';
 import Searchbar from './Searchbar.jsx';
 
@@ -13,15 +11,15 @@ function App() {
 
     return (
         <>
-            <header className="header">
+            <header>
                 <Sidebar />
                 <Searchbar setZoekterm={setZoekterm} />
             </header>
             <main>
-                <div className={"w"}>
+                <div>
                     <Routes>
                         <Route path="/" element={<Coins zoekterm={zoekterm} />} />
-                        <Route path="/Favorites" element={<Favorites zoekterm={zoekterm} />} />
+                        <Route path="/coin/:coinnaam" element={<Detailpage />} />
                     </Routes>
                 </div>
             </main>

@@ -1,79 +1,33 @@
+import '../style/Detailpage.css';
+import BarChartIcon from '@mui/icons-material/BarChart';
+import { useParams } from "react-router";
 import { useEffect, useState } from "react";
-import "../style/Coins.css";
-import FavoriteIcon from '@mui/icons-material/Favorite';
-import QueryStatsIcon from '@mui/icons-material/QueryStats';
 
-function Coins({ zoekterm = "" }) {
-    const [coindeskData, setCoindeskData] = useState([]);
-    const [favorites, setFavorites] = useState([]);
+function Detailpage() {
+    const { coinnaam } = useParams();
+    const [coinData, setCoinData] = useState(null);
 
     useEffect(() => {
-        fetch("https://data-api.coindesk.com/asset/v1/top/list?page=1&page_size=100&sort_by=CIRCULATING_MKT_CAP_USD&sort_direction=DESC&groups=ID,BASIC,SUPPLY,PRICE,MKT_CAP,VOLUME,CHANGE,TOPLIST_RANK&toplist_quote_asset=USD")
-            .then((r) => r.json())
-            .then((data) => setCoindeskData(data.Data.LIST));
+        fetch(`https://data-api.coindesk.com/asset/v2/metadata?assets=${coinnaam}&asset_lookup_priority=SYMBOL&quote_asset=USD&asset_language=en-US&groups=ID,BASIC,PRICE,CHANGE,DESCRIPTION_SUMMARY`)            .then((r) => r.json())
+            .then((data) => setCoinData(data.Data[coinnaam]));
     }, []);
 
-    function addFavorite(coin) {
-        setFavorites((prev) => {
-            const isAlreadyFavorite = prev.some((c) => c.SYMBOL === coin.SYMBOL);
-            if (isAlreadyFavorite) {
-                return prev.filter((c) => c.SYMBOL !== coin.SYMBOL);
-            } else {
-                return [...prev, coin];
-            }
-        });
-    }
+    if (!coinData) return <p>Laden..</p>;
+
+    const percentage = coinData.SPOT_MOVING_24_HOUR_CHANGE_PERCENTAGE_USD;
+    const isPositief = percentage >= 0;
 
     return (
-        <>
-            <h1>Favorieten:</h1>
-            <div className={"coin-grid"}>
-                {coindeskData
-                    .filter((coin) => favorites.some((c) => c.SYMBOL === coin.SYMBOL))
-                    .map((coin) => (
-                        <Coin key={coin.SYMBOL} naam={coin.SYMBOL} waarde={coin.PRICE_USD} img={coin.LOGO_URL}
-                              isFavorite={true}
-                              onAddFavorite={() => addFavorite(coin)} />
-                    ))}
-            </div>
-            <h1>Coins:</h1>
-            <div className={"coin-grid"}>
-                {coindeskData
-                    .filter((coin) => coin.SYMBOL.includes(zoekterm.toUpperCase()))
-                    .map((coin) => (
-                        <Coin key={coin.SYMBOL} naam={coin.SYMBOL} waarde={coin.PRICE_USD} img={coin.LOGO_URL}
-                              isFavorite={favorites.some((c) => c.SYMBOL === coin.SYMBOL)}
-                              onAddFavorite={() => addFavorite(coin)} />
-                    ))}
-            </div>
-        </>
-    );
-}
-
-function Coin({ naam, waarde, img, isFavorite, onAddFavorite }) {
-    return (
-        <div className={"box"}>
-            <div className={"e"}>
-                <div className={"b"}>
-                    <img src={img} alt={naam} style={{ width: "50px", height: "50px" }} />
-                    <h2>{naam}</h2>
-                </div>
-                <a href={"#"}>
-                    <div className={"circle"}>
-                        <QueryStatsIcon/>
-                    </div>
-                </a>
-            </div>
-            <div className={"e"}>
-                <p>${waarde.toLocaleString("en-US", { minimumFractionDigits: 7, maximumFractionDigits: 7 })}</p>
-                <a href={"#"} onClick={(e) => { e.preventDefault(); onAddFavorite(); }}>
-                    <div className={`heart ${isFavorite ? "favorite-active" : ""}`}>
-                        <FavoriteIcon/>
-                    </div>
-                </a>
+        <div className="detail-page">
+            <img src={coinData.LOGO_URL} alt={coinData.NAME} style={{ width: "100px" }} />
+            <h1>{coinData.NAME} ({coinData.SYMBOL})</h1>
+            <p>{coinData.ASSET_DESCRIPTION_SUMMARY}</p>
+            <div className={`procentBox ${isPositief ? "green" : "red"}`}>
+                <BarChartIcon/>
+                {Math.abs(percentage).toFixed(2)}%
             </div>
         </div>
     );
 }
 
-export default Coins;
+export default Detailpage;

@@ -4,13 +4,7 @@ body {
     font-family: Verdana;
 }
 
-
-
 main {
-    margin-top: 65px; /* zodat content onder de header begint */
-    margin-left: 0;
-}
-
-main {
-    margin-left: 70px; /* zelfde breedte als de sidebar */
+    margin-top: 65px;
+    margin-left: 70px;
 }
