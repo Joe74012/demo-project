@@ -26,17 +26,6 @@ function Coins({ zoekterm = "" }) {
 
     return (
         <>
-            <h1>Coins:</h1>
-            <div className={"coin-grid"}>
-                {coindeskData
-                    .filter((coin) => coin.SYMBOL.includes(zoekterm.toUpperCase()))
-                    .map((coin) => (
-                        <Coin key={coin.SYMBOL} naam={coin.SYMBOL} waarde={coin.PRICE_USD} img={coin.LOGO_URL}
-                              isFavorite={favorites.some((c) => c.SYMBOL === coin.SYMBOL)}
-                              onAddFavorite={() => addFavorite(coin)} />
-                    ))}
-            </div>
-
             <h1>Favorieten:</h1>
             <div className={"coin-grid"}>
                 {coindeskData
@@ -44,6 +33,16 @@ function Coins({ zoekterm = "" }) {
                     .map((coin) => (
                         <Coin key={coin.SYMBOL} naam={coin.SYMBOL} waarde={coin.PRICE_USD} img={coin.LOGO_URL}
                               isFavorite={true}
+                              onAddFavorite={() => addFavorite(coin)} />
+                    ))}
+            </div>
+            <h1>Coins:</h1>
+            <div className={"coin-grid"}>
+                {coindeskData
+                    .filter((coin) => coin.SYMBOL.includes(zoekterm.toUpperCase()))
+                    .map((coin) => (
+                        <Coin key={coin.SYMBOL} naam={coin.SYMBOL} waarde={coin.PRICE_USD} img={coin.LOGO_URL}
+                              isFavorite={favorites.some((c) => c.SYMBOL === coin.SYMBOL)}
                               onAddFavorite={() => addFavorite(coin)} />
                     ))}
             </div>
