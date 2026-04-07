@@ -2,7 +2,7 @@
 
 ## Over dit project
 Dit project is gemaakt voor de module Front-end 1.
-Ik heb een finance dashboard gebouwd met React en een API (zoals Coindesk) om data van cryptocurrencies te tonen.
+Ik heb een finance dashboard gebouwd met React en de Coindesk API om data van cryptocurrencies te tonen.
 
 ## Functionaliteit
 - Live gegevens van coins
