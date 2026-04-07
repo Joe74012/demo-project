@@ -11,7 +11,7 @@ Ik heb een finance dashboard gebouwd met React en de Coindesk API om data van cr
 - Zoekfunctie
 - Favorieten opslaan
 - Detailpagina per coin
-- Grafieken (bijv. circle diagram)
+- Grafiek (circle diagram)
 
 ## Techniek
 - React
